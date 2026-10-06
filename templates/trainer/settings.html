@@ -366,7 +366,7 @@
     <div class="settings-grid">
 
       <!-- GitHub Repos Card -->
-      <div class="settings-card">
+      <div class="settings-card" id="github-repos">
         <div class="settings-card-header">
           <div class="settings-card-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -442,6 +442,26 @@
 
 {% block extra_scripts %}
 <script>
+  // ── GitHub Repos Card Flash Animation (anchor #github-repos) ───
+  (function () {
+    if (window.location.hash === '#github-repos') {
+      var card = document.getElementById('github-repos');
+      if (!card) return;
+      // Scroll smoothly into view with offset for sticky navbar
+      setTimeout(function () {
+        var top = card.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+        // Trigger flash after scroll settles
+        setTimeout(function () {
+          card.classList.add('settings-card--flash');
+          card.addEventListener('animationend', function () {
+            card.classList.remove('settings-card--flash');
+          }, { once: true });
+        }, 350);
+      }, 100);
+    }
+  })();
+
   // ── Theme Gallery Click Handler ────────────────────────
   document.querySelectorAll('.theme-gallery-card').forEach(function(card) {
     card.addEventListener('click', function() {

@@ -19,10 +19,12 @@ def index(request):
 
     # Check if this authenticated user has personal snippets imported from their repos
     has_my_snippets = False
+    has_repos = False
     user_time = None
     if request.user.is_authenticated:
         profile, _ = UserProfile.objects.get_or_create(user=request.user)
-        if profile.get_repo_list():
+        has_repos = bool(profile.get_repo_list())
+        if has_repos:
             has_my_snippets = Snippet.objects.filter(imported_by=request.user).exists()
         total_seconds = profile.get_total_exercise_seconds()
         user_time = format_exercise_time(total_seconds)
@@ -34,6 +36,7 @@ def index(request):
         'languages': languages,
         'difficulty_choices': difficulty_choices,
         'has_my_snippets': has_my_snippets,
+        'has_repos': has_repos,
         'user_time': user_time,
         'streak_info': streak_info,
     })

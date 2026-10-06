@@ -2867,6 +2867,35 @@ kbd {
 }
 .my-repos-toggle input:checked ~ .my-repos-label { color: var(--fg); }
 
+/* "Add my repos" CTA link-button (shown when user has no repos configured) */
+.my-repos-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  cursor: pointer;
+  user-select: none;
+  padding: .42rem .85rem;
+  background: var(--surface);
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius-md);
+  color: var(--accent-2);
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--transition), background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+.my-repos-cta:hover {
+  background: var(--bg-3);
+  border-color: var(--accent-2);
+  color: var(--fg);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.my-repos-cta-arrow {
+  opacity: .75;
+  transition: transform 0.18s ease;
+}
+.my-repos-cta:hover .my-repos-cta-arrow { transform: translateX(3px); }
+
 /* ── 17. Settings Page ────────────────────────────────── */
 .settings-page { max-width: 980px; margin: 0 auto; }
 .settings-header { padding: 2rem 0 1.5rem; }
@@ -2891,6 +2920,18 @@ kbd {
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   padding: 2rem;
+}
+
+/* Border-glow flash triggered via JS when arriving via #github-repos anchor */
+@keyframes sc-card-flash {
+  0%   { box-shadow: 0 0 0 0 var(--accent-glow); border-color: var(--border); }
+  18%  { box-shadow: 0 0 0 5px var(--accent-glow), 0 0 22px var(--accent-glow); border-color: var(--accent); }
+  45%  { box-shadow: 0 0 0 8px var(--accent-glow), 0 0 32px var(--accent-glow); border-color: var(--accent); }
+  72%  { box-shadow: 0 0 0 5px var(--accent-glow), 0 0 22px var(--accent-glow); border-color: var(--accent); }
+  100% { box-shadow: 0 0 0 0 transparent; border-color: var(--border); }
+}
+.settings-card--flash {
+  animation: sc-card-flash 1.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 .settings-card-header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
 .settings-card-icon {
